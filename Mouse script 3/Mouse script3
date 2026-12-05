@@ -1,0 +1,32 @@
+local function highlightMouse(obj)
+    if not obj:IsA("Model") and not obj:IsA("BasePart") then
+        return
+    end
+
+    if not obj.Name:lower():find("mickey") then
+        return
+    end
+
+    if obj:FindFirstChild("MouseESP") then
+        return
+    end
+
+    local h = Instance.new("Highlight")
+    h.Name = "MouseESP"
+    h.Adornee = obj
+    h.FillColor = Color3.fromRGB(255, 0, 0)
+    h.OutlineColor = Color3.fromRGB(255, 0, 0)
+    h.FillTransparency = 0.4
+    h.OutlineTransparency = 0
+    h.DepthMode = Enum.HighlightDepthMode.AlwaysOnTop
+    h.Parent = obj
+end
+
+for _, obj in ipairs(workspace:GetDescendants()) do
+    highlightMouse(obj)
+end
+
+workspace.DescendantAdded:Connect(function(obj)
+    task.wait(0.5)
+    highlightMouse(obj)
+end)
